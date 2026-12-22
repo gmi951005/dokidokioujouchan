@@ -77,6 +77,21 @@
             max-width: 100%;
         }
 
+        .video-link {
+            display: block;
+            margin-top: 10px;
+            text-align: center;
+            color: rgb(140, 60, 75);
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            transition: opacity 0.2s ease;
+        }
+
+        .video-link:hover {
+            opacity: 0.72;
+        }
+
         /* --- 2. 文案一 (預設收合為一條，點開後向上延伸) --- */
         .copy-one-overlay {
             position: absolute;
@@ -407,7 +422,7 @@
     <!-- 1. 滿版背景影片 + 預設收合文案一區域 -->
     <!-- ============================================== -->
     <div class="hero-section">
-        <video class="hero-video" autoplay loop muted playsinline poster="Img/cover.PNG">
+        <video class="hero-video" autoplay loop muted playsinline poster="Img/cover.JPG">
             <source src="Video/Video.mp4" type="video/mp4">
             您的瀏覽器不支援影片播放。
         </video>
@@ -428,6 +443,7 @@
                         <p style="margin: 0;">
                             本企劃主要在創作2D手繪動畫，期望透過手繪獨特的溫度，將核心思想具象化並與觀眾產生共鳴。同時以此為契機突破舒適圈，藉由完整製程淬鍊動態節奏、鏡頭語言與專案管線整合能力，打造高水準的代表作。
                         </p>
+                        <a href="https://www.youtube.com/watch?v=Z6DAeKz4aHY" target="_blank" rel="noopener noreferrer" class="video-link">原影片連結</a>
                     </div>
                 </div>
             </div>
