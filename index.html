@@ -3,26 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的網頁標題</title>
+    <title>ドキドキ☆心動往生</title>
+    <meta name="description" content="本企劃主要在創作2D手繪動畫，期望透過手繪獨特的溫度，將核心思想具象化並與觀眾產生共鳴。">
+
+    <!-- 分頁小圖示 (可改成你實際的圖檔路徑) -->
+    <link rel="icon" type="image/png" href="Img/1-1.PNG">
+
+    <!-- 分享連結時的封面預覽卡 (LINE / Discord / Facebook / Threads 等) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="dokidokioujouchan">
+    <meta property="og:title" content="2D手繪動畫企劃｜dokidokioujouchan">
+    <meta property="og:description" content="本企劃主要在創作2D手繪動畫，期望透過手繪獨特的溫度，將核心思想具象化並與觀眾產生共鳴。">
+    <meta property="og:url" content="https://gmi951005.github.io/dokidokioujouchan/">
+    <meta property="og:image" content="https://gmi951005.github.io/dokidokioujouchan/Img/cover.PNG">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- X / Twitter 預覽卡 -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="2D手繪動畫企劃｜dokidokioujouchan">
+    <meta name="twitter:description" content="本企劃主要在創作2D手繪動畫，期望透過手繪獨特的溫度，將核心思想具象化並與觀眾產生共鳴。">
+    <meta name="twitter:image" content="https://gmi951005.github.io/dokidokioujouchan/Img/cover.PNG">
+
     <style>
         /* --- 全域設定 --- */
         body {
-            /* 指定的背景顏色 R:255 G:180 B:200 */
             background-color: rgb(255, 180, 200);
-            /* 指定的字體顏色 R:140 G:60 B:75 */
             color: rgb(140, 60, 75);
             font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            overflow-x: hidden;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
         }
 
-        /* --- 1. 上方滿版影片區塊 (含文案一) --- */
+        /* --- 1. 上方滿版影片區塊 (含可收合文案一) --- */
         .hero-section {
             position: relative;
             width: 100%;
-            height: 48vh;
-            min-height: 360px;
+            height: clamp(300px, 50vh, 580px);
             overflow: hidden;
             background-color: #222;
         }
@@ -39,9 +61,10 @@
 
         /* --- 共用：文案文字框樣式 (純白、半透明、圓角) --- */
         .text-box {
-            background-color: rgba(255, 255, 255, 0.75);
+            background-color: rgba(255, 255, 255, 0.78);
             border-radius: 20px;
-            padding: 25px 35px;
+            padding: clamp(16px, 2.5vw, 25px) clamp(18px, 3.5vw, 35px);
+            font-size: clamp(14px, 1.1vw, 16px);
             line-height: 1.8;
             box-shadow: 0 4px 15px rgba(140, 60, 75, 0.12);
             text-align: left;
@@ -49,52 +72,166 @@
             box-sizing: border-box;
         }
 
-        /* --- 2. 文案一 (疊加在影片畫面內的下方) --- */
+        /* --- 2. 文案一 (預設收合為一條，點開後向上延伸) --- */
         .copy-one-overlay {
             position: absolute;
-            bottom: 30px;
+            bottom: clamp(16px, 3vh, 30px);
             left: 50%;
             transform: translateX(-50%);
-            width: 90%;
-            max-width: 750px;
+            width: min(92%, 750px);
             z-index: 2;
+            display: flex;
+            flex-direction: column-reverse;
+        }
+
+        .copy-one-toggle {
+            position: relative;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.78);
+            color: rgb(140, 60, 75);
+            border: none;
+            border-radius: 20px;
+            padding: 12px 44px;
+            font-size: clamp(14px, 1.1vw, 16px);
+            font-weight: 700;
+            font-family: inherit;
+            box-shadow: 0 4px 15px rgba(140, 60, 75, 0.14);
+            cursor: pointer;
+            touch-action: manipulation;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.25s ease, border-radius 0.25s ease;
+        }
+
+        .copy-one-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.92);
+        }
+
+        .copy-one-collapse {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            margin-bottom: 0;
+            transition: grid-template-rows 0.4s ease, opacity 0.35s ease, margin-bottom 0.4s ease;
+        }
+
+        .copy-one-collapse > div {
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .copy-one-overlay.is-open .copy-one-collapse {
+            grid-template-rows: 1fr;
+            opacity: 1;
+            margin-bottom: 10px;
+        }
+
+        .copy-one-overlay.is-open .copy-one-toggle {
+            border-radius: 16px 16px 20px 20px;
+        }
+
+        .copy-one-panel {
+            border-radius: 20px 20px 16px 16px;
+        }
+
+        .copy-one-icon {
+            position: absolute;
+            right: 22px;
+            display: inline-block;
+            transition: transform 0.35s ease;
+        }
+
+        .copy-one-overlay.is-open .copy-one-icon {
+            transform: rotate(180deg);
+        }
+
+        /* --- 邊界圖片 --- */
+        .border-divider {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        .border-divider.border-bottom {
+            margin-top: auto;
+            padding-top: 24px;
+        }
+
+        /* --- 切換按鈕列 (上邊界下方、整頁最右邊) --- */
+        .switch-bar {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            padding: 12px clamp(16px, 3vw, 24px) 0;
+            box-sizing: border-box;
+        }
+
+        .page-switch-btn {
+            background-color: rgba(255, 255, 255, 0.82);
+            color: rgb(140, 60, 75);
+            border: 2px solid rgb(140, 60, 75);
+            border-radius: 999px;
+            padding: 8px 18px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            touch-action: manipulation;
+            transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+        }
+
+        .page-switch-btn:hover {
+            background-color: rgb(140, 60, 75);
+            color: #ffffff;
+            transform: translateY(-1px);
         }
 
         /* --- 3. 下方內容置中容器 --- */
         .main-content {
-            max-width: 1000px;
+            flex: 1 0 auto;
+            max-width: 1040px;
+            width: 100%;
             margin: 0 auto;
-            /* 縮短影片與下方圖片的距離 (原本 50px 改為 15px) */
-            padding: 15px 20px 80px 20px;
+            padding: 16px clamp(16px, 3vw, 24px) 24px;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
 
-        /* --- 下方三欄互動區塊 --- */
-        .interactive-section {
-            display: flex;
-            justify-content: space-between;
+        .page-panel {
             width: 100%;
-            gap: 20px; /* 三欄之間的左右間距也稍微拉近一點 */
-            flex-wrap: wrap;
+        }
+
+        .is-hidden {
+            display: none !important;
+        }
+
+        /* --- 頁面一：下方三欄互動區塊 --- */
+        .interactive-section {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-items: start;
+            width: 100%;
+            gap: clamp(16px, 2.5vw, 24px);
         }
 
         .item-column {
-            flex: 1;
-            min-width: 250px;
             display: flex;
             flex-direction: column;
             align-items: center;
+            min-width: 0;
         }
 
-        /* 點選的圖片樣式 (單純圖片、無圓框、無外框) */
         .trigger-img {
             display: block;
             max-width: 100%;
             width: auto;
             height: auto;
             cursor: pointer;
+            touch-action: manipulation;
             transition: transform 0.3s ease;
         }
 
@@ -102,129 +239,324 @@
             transform: scale(1.03);
         }
 
-        /* 常駐的三角形圖片樣式 */
         .arrow-img {
             display: block;
-            width: 150px; /* 已改為 150px */
+            width: 150px;
+            max-width: 45vw;
             height: auto;
-            /* 縮短圖片與三角形、三角形與文案之間的距離 */
             margin: -100px 0 5px 0;
         }
 
-        /* 隱藏的文案 (文案二、三、四) */
         .hidden-copy {
             display: none;
             opacity: 0;
             transition: opacity 0.5s ease;
         }
 
-        /* 當加上 .show-element class 時的狀態 */
         .show-element {
             display: block !important;
             opacity: 1 !important;
         }
 
-        .img-two {
-        transform: translateY(-15px);
+        /* --- 頁面二：設定集與概念圖展示區 --- */
+        .gallery-page {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            width: 100%;
         }
 
-        .img-two:hover {
-        transform: translateY(-15px) scale(1.03);
+        .gallery-heading {
+            margin: 8px 0 0;
+            font-size: clamp(22px, 2.4vw, 30px);
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.75);
+            border-radius: 16px;
+            padding: 12px 22px;
+            box-shadow: 0 4px 12px rgba(140, 60, 75, 0.1);
         }
 
-        .img-three {
-        transform: translateY(-20px);
-        }
-        .img-three:hover {
-        transform: translateY(-20px) scale(1.03); /* 保留滑鼠移上去微放大的效果 */
+        .gallery-card {
+            background-color: rgba(255, 255, 255, 0.75);
+            border-radius: 20px;
+            padding: clamp(16px, 2.5vw, 24px);
+            box-shadow: 0 4px 15px rgba(140, 60, 75, 0.12);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
         }
 
+        .gallery-caption {
+            margin: 0;
+            font-size: clamp(15px, 1.2vw, 18px);
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .gallery-img {
+            display: block;
+            width: 100%;
+            max-width: 900px;
+            height: auto;
+            border-radius: 14px;
+        }
+
+        /* 桌機微調：保留你原本的圖片二、圖片三位移 */
+        @media (min-width: 901px) {
+            .img-two {
+                transform: translateY(-15px);
+            }
+
+            .img-two:hover {
+                transform: translateY(-15px) scale(1.03);
+            }
+
+            .img-three {
+                transform: translateY(-20px);
+            }
+
+            .img-three:hover {
+                transform: translateY(-20px) scale(1.03);
+            }
+        }
+
+        /* 平板與大手機 RWD */
+        @media (max-width: 900px) {
+            .interactive-section {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .arrow-img {
+                width: 110px;
+                margin: -45px 0 8px 0;
+            }
+        }
+
+        /* 小螢幕手機 RWD */
+        @media (max-width: 600px) {
+            .hero-section {
+                height: auto;
+                min-height: 240px;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+            }
+
+            .hero-video {
+                min-height: 220px;
+            }
+
+            .copy-one-overlay {
+                position: relative;
+                left: auto;
+                bottom: auto;
+                transform: none;
+                width: calc(100% - 24px);
+                margin: 12px auto 16px;
+                flex-direction: column;
+            }
+
+            .copy-one-overlay.is-open .copy-one-collapse {
+                margin-bottom: 0;
+                margin-top: 10px;
+            }
+
+            .main-content {
+                padding: 14px 14px 16px;
+            }
+
+            .arrow-img {
+                width: 90px;
+                margin: -24px 0 8px 0;
+            }
+
+            .border-divider.border-bottom {
+                padding-top: 16px;
+            }
+        }
     </style>
 </head>
 <body>
 
     <!-- ============================================== -->
-    <!-- 1. 滿版背景影片 + 文案一區域 -->
+    <!-- 1. 滿版背景影片 + 預設收合文案一區域 -->
     <!-- ============================================== -->
     <div class="hero-section">
-        <video class="hero-video" autoplay loop muted playsinline poster="">
+        <video class="hero-video" autoplay loop muted playsinline poster="Img/cover.PNG">
             <source src="Video/Video.mp4" type="video/mp4">
             您的瀏覽器不支援影片播放。
         </video>
 
-        <div class="copy-one-overlay">
-            <div class="text-box">
-                <p style="margin: 0;">
-                    本企劃主要在創作2D手繪動畫，期望透過手繪獨特的溫度，將核心思想具象化並與觀眾產生共鳴。同時以此為契機突破舒適圈，藉由完整製程淬鍊動態節奏、鏡頭語言與專案管線整合能力，打造高水準的代表作。
-                </p>
+        <div id="copyOneOverlay" class="copy-one-overlay">
+            <button type="button"
+                    class="copy-one-toggle"
+                    aria-expanded="false"
+                    aria-controls="copyOnePanel"
+                    onclick="toggleCopyOne()">
+                <span>Touch Me ❤</span>
+                <span class="copy-one-icon" aria-hidden="true">▲</span>
+            </button>
+
+            <div id="copyOnePanel" class="copy-one-collapse">
+                <div>
+                    <div class="text-box copy-one-panel">
+                        <p style="margin: 0;">
+                            本企劃主要在創作2D手繪動畫，期望透過手繪獨特的溫度，將核心思想具象化並與觀眾產生共鳴。同時以此為契機突破舒適圈，藉由完整製程淬鍊動態節奏、鏡頭語言與專案管線整合能力，打造高水準的代表作。
+                        </p>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- ============================================== -->
-    <!-- 2. 下方三欄圖片點選區域 (含常駐三角形圖片) -->
+    <!-- 影片與圖片交界邊界圖 -->
+    <!-- ============================================== -->
+    <img src="Img/Upside.png" alt="區塊邊界" class="border-divider">
+
+    <!-- ============================================== -->
+    <!-- 切換下方整個頁面的按鈕 (上邊界下方、最右邊) -->
+    <!-- ============================================== -->
+    <div class="switch-bar">
+        <button id="pageSwitchBtn" type="button" class="page-switch-btn" onclick="switchLowerPage()">
+            切換至設定集
+        </button>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- 2. 下方內容區 (可在頁面一與頁面二之間切換) -->
     <!-- ============================================== -->
     <div class="main-content">
-        <div class="interactive-section">
 
-            <!-- 左欄：點選圖片顯示文案二 -->
-            <div class="item-column">
-                <img src="Img/1-1.PNG"
-                     data-original="Img/1-1.PNG"
-                     data-active="Img/1-2.PNG"
-                     alt="圖片一"
-                     class="trigger-img"
-                     onclick="toggleCopy(this, 'copy2')">
+        <!-- 頁面一：原本三欄互動區 -->
+        <div id="page1" class="page-panel">
+            <div class="interactive-section">
 
-                <!-- 常駐的三角形圖片 (請換成實際檔名) -->
-                <img src="Img/arrow.PNG" alt="三角形" class="arrow-img">
+                <!-- 左欄：點選圖片顯示文案二 -->
+                <div class="item-column">
+                    <img src="Img/1-1.PNG"
+                         data-original="Img/1-1.PNG"
+                         data-active="Img/1-2.PNG"
+                         alt="圖片一"
+                         class="trigger-img"
+                         onclick="toggleCopy(this, 'copy2')">
 
-                <div id="copy2" class="text-box hidden-copy">
-                    <p style="margin: 0;">本次動畫專案的設計對象明確鎖定介於十三歲至十九歲之間，且深度熱愛ACG（動畫、漫畫、遊戲）二次元文化的青少年族群。這個年齡層的受眾正值青春期與自我意識建構的關鍵階段，內心往往對現實世界帶有些許迷惘與無力感，強烈渴望尋求自我認同與打破現狀的力量。因此，他們特別容易對「角色覺醒」、「釋放隱藏潛能」以及「展現另一個自我」的題材產生深刻的情感共鳴與心理投射。</p>
+                    <img src="Img/arrow.PNG" alt="三角形" class="arrow-img">
+
+                    <div id="copy2" class="text-box hidden-copy">
+                        <p style="margin: 0;">本次動畫專案的設計對象明確鎖定介於十三歲至十九歲之間，且深度熱愛ACG（動畫、漫畫、遊戲）二次元文化的青少年族群。這個年齡層的受眾正值青春期與自我意識建構的關鍵階段，內心往往對現實世界帶有些許迷惘與無力感，強烈渴望尋求自我認同與打破現狀的力量。因此，他們特別容易對「角色覺醒」、「釋放隱藏潛能」以及「展現另一個自我」的題材產生深刻的情感共鳴與心理投射。</p>
+                    </div>
                 </div>
-            </div>
 
-            <!-- 中欄：點選圖片顯示文案三 -->
-            <div class="item-column">
-                <img src="Img/2-1.PNG"
-                     data-original="Img/2-1.PNG"
-                     data-active="Img/2-2.PNG"
-                     alt="圖片二"
-                     class="trigger-img img-two"
-                     onclick="toggleCopy(this, 'copy3')">
+                <!-- 中欄：點選圖片顯示文案三 -->
+                <div class="item-column">
+                    <img src="Img/2-1.PNG"
+                         data-original="Img/2-1.PNG"
+                         data-active="Img/2-2.PNG"
+                         alt="圖片二"
+                         class="trigger-img img-two"
+                         onclick="toggleCopy(this, 'copy3')">
 
-                <!-- 常駐的三角形圖片 (請換成實際檔名) -->
-                <img src="Img/arrow.PNG" alt="三角形" class="arrow-img">
+                    <img src="Img/arrow.PNG" alt="三角形" class="arrow-img">
 
-                <div id="copy3" class="text-box hidden-copy">
-                    <p style="margin: 0;">故事以一場華麗的魔法少女變身儀式揭開序幕。少女隨著光芒與粒子的環繞，完成一連串優雅流暢的變身動作，展現出甜美夢幻的姿態。然而，原本圍繞身體旋轉的魔法光點，最終凝聚成一把裝飾著蝴蝶結的巨大狼牙棒，暗示著少女與外表截然不同的本質。</p>
+                    <div id="copy3" class="text-box hidden-copy">
+                        <p style="margin: 0;">故事以一場華麗的魔法少女變身儀式揭開序幕。少女隨著光芒與粒子的環繞，完成一連串優雅流暢的變身動作，展現出甜美夢幻的姿態。然而，原本圍繞身體旋轉的魔法光點，最終凝聚成一把裝飾著蝴蝶結的巨大狼牙棒，暗示著少女與外表截然不同的本質。</p>
+                    </div>
                 </div>
-            </div>
 
-            <!-- 右欄：點選圖片顯示文案四 -->
-            <div class="item-column">
-                <img src="Img/3-1.PNG"
-                     data-original="Img/3-1.PNG"
-                     data-active="Img/3-2.PNG"
-                     alt="圖片三"
-                     class="trigger-img img-three"
-                     onclick="toggleCopy(this, 'copy4')">
+                <!-- 右欄：點選圖片顯示文案四 -->
+                <div class="item-column">
+                    <img src="Img/3-1.PNG"
+                         data-original="Img/3-1.PNG"
+                         data-active="Img/3-2.PNG"
+                         alt="圖片三"
+                         class="trigger-img img-three"
+                         onclick="toggleCopy(this, 'copy4')">
 
-                <!-- 常駐的三角形圖片 (請換成實際檔名) -->
-                <img src="Img/arrow.PNG" alt="三角形" class="arrow-img">
+                    <img src="Img/arrow.PNG" alt="三角形" class="arrow-img">
 
-                <div id="copy4" class="text-box hidden-copy">
-                    <p style="margin: 0;">我們選擇2D手繪作為本次專案媒介，看中它充滿彈性、誇飾與純粹的視覺語彙。比起追求極度擬真的物理現實，手繪更能將抽象的思想具象化，透過變形的張力與色彩渲染，直達觀眾內心。這次創作不僅是影像產出，更是將我們腦海中的理念，轉譯為能跨越語言隔閡的視覺載體，以純粹的手繪溫度與觀眾建立直接的情感連結。</p>
+                    <div id="copy4" class="text-box hidden-copy">
+                        <p style="margin: 0;">我們選擇2D手繪作為本次專案媒介，看中它充滿彈性、誇飾與純粹的視覺語彙。比起追求極度擬真的物理現實，手繪更能將抽象的思想具象化，透過變形的張力與色彩渲染，直達觀眾內心。這次創作不僅是影像產出，更是將我們腦海中的理念，轉譯為能跨越語言隔閡的視覺載體，以純粹的手繪溫度與觀眾建立直接的情感連結。</p>
+                    </div>
                 </div>
-            </div>
 
+            </div>
         </div>
+
+        <!-- 頁面二：設定集與概念圖 (依指定順序預留圖片槽位) -->
+        <div id="page2" class="page-panel is-hidden">
+            <div class="gallery-page">
+
+                <!-- 大標題（可改） -->
+                <h2 class="gallery-heading">初期角色設定</h2>
+
+                <!-- 初期角色色定稿 -->
+                <figure class="gallery-card">
+                    <img src="Img/concept-1.JPG" alt="初期角色色定稿" class="gallery-img">
+                    <figcaption class="gallery-caption">初期角色色定稿</figcaption>
+                </figure>
+
+                <!-- 初期角色色定稿2 -->
+                <figure class="gallery-card">
+                    <img src="Img/concept-2.JPG" alt="初期角色色定稿2" class="gallery-img">
+                    <figcaption class="gallery-caption">初期角色色定稿2</figcaption>
+                </figure>
+
+                <!-- 大標題（可改） -->
+                <h2 class="gallery-heading">角色定稿</h2>
+
+                <!-- 定稿 -->
+                <figure class="gallery-card">
+                    <img src="Img/final.JPG" alt="定稿" class="gallery-img">
+                    <figcaption class="gallery-caption">定稿</figcaption>
+                </figure>
+
+                <!-- 大標題（可改） -->
+                <h2 class="gallery-heading">概念圖集</h2>
+
+                <!-- 概念圖1 -->
+                <figure class="gallery-card">
+                    <img src="Img/sketch-1.JPG" alt="概念圖1" class="gallery-img">
+                    <figcaption class="gallery-caption">概念圖1</figcaption>
+                </figure>
+
+                <!-- 概念圖2 -->
+                <figure class="gallery-card">
+                    <img src="Img/sketch-2.JPG" alt="概念圖2" class="gallery-img">
+                    <figcaption class="gallery-caption">概念圖2</figcaption>
+                </figure>
+
+                <!-- 概念圖3 -->
+                <figure class="gallery-card">
+                    <img src="Img/sketch-3.JPG" alt="概念圖3" class="gallery-img">
+                    <figcaption class="gallery-caption">概念圖3</figcaption>
+                </figure>
+
+            </div>
+        </div>
+
     </div>
 
     <!-- ============================================== -->
-    <!-- JavaScript：控制文案顯示/隱藏與圖片切換 -->
+    <!-- 網頁最下方邊界圖 -->
     <!-- ============================================== -->
+    <img src="Img/Downside.png" alt="底部邊界" class="border-divider border-bottom">
+
     <script>
+        function toggleCopyOne() {
+            const overlay = document.getElementById('copyOneOverlay');
+            const btn = overlay.querySelector('.copy-one-toggle');
+            const label = btn.querySelector('span:first-child');
+            const isOpen = overlay.classList.toggle('is-open');
+
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            label.textContent = isOpen ? '收合文案' : 'Touch Me ❤';
+        }
+
         function toggleCopy(imgElement, copyId) {
             const copyBox = document.getElementById(copyId);
 
@@ -234,6 +566,23 @@
             } else {
                 copyBox.classList.add('show-element');
                 imgElement.src = imgElement.getAttribute('data-active');
+            }
+        }
+
+        function switchLowerPage() {
+            const page1 = document.getElementById('page1');
+            const page2 = document.getElementById('page2');
+            const btn = document.getElementById('pageSwitchBtn');
+
+            const isPage2Hidden = page2.classList.contains('is-hidden');
+            if (isPage2Hidden) {
+                page1.classList.add('is-hidden');
+                page2.classList.remove('is-hidden');
+                btn.textContent = '返回主頁內容';
+            } else {
+                page2.classList.add('is-hidden');
+                page1.classList.remove('is-hidden');
+                btn.textContent = '切換至設定集';
             }
         }
     </script>
