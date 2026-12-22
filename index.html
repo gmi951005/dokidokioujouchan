@@ -21,14 +21,24 @@
 
     <style>
         /* --- 全域設定 --- */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            max-width: 100%;
+            overflow-x: clip;
+        }
+
         body {
             background-color: rgb(255, 180, 200);
             color: rgb(140, 60, 75);
             font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            overflow-x: hidden;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: clip;
             min-height: 100dvh;
             display: flex;
             flex-direction: column;
@@ -38,6 +48,7 @@
         .hero-section {
             position: relative;
             width: 100%;
+            max-width: 100%;
             height: clamp(300px, 50vh, 580px);
             overflow: hidden;
             background-color: #222;
@@ -63,7 +74,7 @@
             box-shadow: 0 4px 15px rgba(140, 60, 75, 0.12);
             text-align: left;
             width: 100%;
-            box-sizing: border-box;
+            max-width: 100%;
         }
 
         /* --- 2. 文案一 (預設收合為一條，點開後向上延伸) --- */
@@ -73,6 +84,7 @@
             left: 50%;
             transform: translateX(-50%);
             width: min(92%, 750px);
+            max-width: calc(100% - 24px);
             z-index: 2;
             display: flex;
             flex-direction: column-reverse;
@@ -115,6 +127,7 @@
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
+            min-width: 0;
         }
 
         .copy-one-overlay.is-open .copy-one-collapse {
@@ -146,6 +159,7 @@
         .border-divider {
             display: block;
             width: 100%;
+            max-width: 100%;
             height: auto;
             object-fit: cover;
         }
@@ -158,10 +172,10 @@
         /* --- 切換按鈕列 (上邊界下方、整頁最右邊) --- */
         .switch-bar {
             width: 100%;
+            max-width: 100%;
             display: flex;
             justify-content: flex-end;
             padding: 12px clamp(16px, 3vw, 24px) 0;
-            box-sizing: border-box;
         }
 
         .page-switch-btn {
@@ -174,6 +188,7 @@
             font-weight: 700;
             cursor: pointer;
             touch-action: manipulation;
+            white-space: nowrap;
             transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
         }
 
@@ -193,10 +208,13 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            min-width: 0;
         }
 
         .page-panel {
             width: 100%;
+            max-width: 100%;
+            min-width: 0;
         }
 
         .is-hidden {
@@ -209,6 +227,7 @@
             grid-template-columns: repeat(3, minmax(0, 1fr));
             align-items: start;
             width: 100%;
+            max-width: 100%;
             gap: clamp(16px, 2.5vw, 24px);
         }
 
@@ -217,6 +236,7 @@
             flex-direction: column;
             align-items: center;
             min-width: 0;
+            width: 100%;
         }
 
         .trigger-img {
@@ -258,10 +278,13 @@
             flex-direction: column;
             gap: 28px;
             width: 100%;
+            max-width: 100%;
+            min-width: 0;
         }
 
         .gallery-heading {
             margin: 8px 0 0;
+            width: 100%;
             font-size: clamp(22px, 2.4vw, 30px);
             font-weight: 700;
             letter-spacing: 0.04em;
@@ -272,7 +295,10 @@
             box-shadow: 0 4px 12px rgba(140, 60, 75, 0.1);
         }
 
-        .gallery-card {
+        figure.gallery-card {
+            margin: 0;
+            width: 100%;
+            max-width: 100%;
             background-color: rgba(255, 255, 255, 0.75);
             border-radius: 20px;
             padding: clamp(16px, 2.5vw, 24px);
@@ -285,6 +311,7 @@
 
         .gallery-caption {
             margin: 0;
+            width: 100%;
             font-size: clamp(15px, 1.2vw, 18px);
             font-weight: 700;
             text-align: center;
@@ -320,7 +347,7 @@
         /* 平板與大手機 RWD */
         @media (max-width: 900px) {
             .interactive-section {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
                 gap: 32px;
             }
 
@@ -491,7 +518,7 @@
                 <!-- 初期角色色定稿 -->
                 <figure class="gallery-card">
                     <img src="Img/concept-1.JPG" alt="初期角色色定稿" class="gallery-img">
-                    <figcaption class="gallery-caption">往生醬(往生ちゃん) & 未誕生的角色</figcaption>
+                    <figcaption class="gallery-caption">往生醬(往生ちゃん) &amp; 未誕生的角色</figcaption>
                 </figure>
 
                 <!-- 初期角色色定稿2 -->
@@ -578,6 +605,8 @@
                 page1.classList.remove('is-hidden');
                 btn.textContent = '切換至設定集';
             }
+
+            window.scrollTo({ top: 0, behavior: 'instant' });
         }
     </script>
 
