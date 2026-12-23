@@ -163,7 +163,7 @@
 
         .heart-icon {
             display: inline-block;
-            height: 1em;
+            height: 1.2em;
             width: auto;
             object-fit: contain;
             vertical-align: middle;
@@ -224,12 +224,14 @@
             padding-top: 24px;
         }
 
-        /* --- 切換按鈕列 (上邊界下方、整頁最右邊) --- */
+        /* --- 切換按鈕列 (上邊界下方、整頁最右邊，垂直堆疊) --- */
         .switch-bar {
             width: 100%;
             max-width: 100%;
             display: flex;
-            justify-content: flex-end;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
             padding: 12px clamp(16px, 3vw, 24px) 0;
         }
 
@@ -247,7 +249,8 @@
             transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
         }
 
-        .page-switch-btn:hover {
+        .page-switch-btn:hover,
+        .page-switch-btn.is-active {
             background-color: rgb(140, 60, 75);
             color: #ffffff;
             transform: translateY(-1px);
@@ -413,6 +416,56 @@
             border-radius: 14px;
         }
 
+        /* --- 頁面三：分工表展示區 --- */
+        .credits-page {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+        }
+
+        .credits-card {
+            width: 100%;
+            max-width: 760px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.75);
+            border-radius: 20px;
+            padding: clamp(20px, 3vw, 36px);
+            box-shadow: 0 4px 15px rgba(140, 60, 75, 0.12);
+        }
+
+        .credits-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .credits-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 18px;
+            border-radius: 14px;
+            background-color: rgba(255, 255, 255, 0.65);
+            font-size: clamp(15px, 1.3vw, 18px);
+        }
+
+        .credits-role {
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .credits-members {
+            font-weight: 600;
+            text-align: right;
+        }
+
         /* 桌機微調：保留你原本的圖片二、圖片三位移 */
         @media (min-width: 901px) {
             .img-two {
@@ -490,6 +543,16 @@
             .border-divider.border-bottom {
                 padding-top: 16px;
             }
+
+            .credits-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+
+            .credits-members {
+                text-align: left;
+            }
         }
     </style>
 </head>
@@ -532,16 +595,19 @@
     <img src="Img/Upside.png" alt="區塊邊界" class="border-divider">
 
     <!-- ============================================== -->
-    <!-- 切換下方整個頁面的按鈕 (上邊界下方、最右邊) -->
+    <!-- 切換下方整個頁面的按鈕 (上邊界下方、最右邊、垂直排列) -->
     <!-- ============================================== -->
     <div class="switch-bar">
-        <button id="pageSwitchBtn" type="button" class="page-switch-btn" onclick="switchLowerPage()">
+        <button id="pageSwitchGalleryBtn" type="button" class="page-switch-btn" onclick="switchLowerPage('page2')">
             切換至設定集
+        </button>
+        <button id="pageSwitchCreditsBtn" type="button" class="page-switch-btn" onclick="switchLowerPage('page3')">
+            切換成分工表
         </button>
     </div>
 
     <!-- ============================================== -->
-    <!-- 2. 下方內容區 (可在頁面一與頁面二之間切換) -->
+    <!-- 2. 下方內容區 (可在頁面一、二、三之間切換) -->
     <!-- ============================================== -->
     <div class="main-content">
 
@@ -677,6 +743,54 @@
             </div>
         </div>
 
+        <!-- 頁面三：分工表 -->
+        <div id="page3" class="page-panel is-hidden">
+            <div class="credits-page">
+                <h2 class="gallery-heading">製作分工表</h2>
+
+                <div class="credits-card">
+                    <ul class="credits-list">
+                        <li class="credits-row">
+                            <span class="credits-role">劇本導演</span>
+                            <span class="credits-members">廖于媃</span>
+                        </li>
+                        <li class="credits-row">
+                            <span class="credits-role">角色設計</span>
+                            <span class="credits-members">陳成洋</span>
+                        </li>
+                        <li class="credits-row">
+                            <span class="credits-role">分鏡</span>
+                            <span class="credits-members">廖于媃</span>
+                        </li>
+                        <li class="credits-row">
+                            <span class="credits-role">背景設計</span>
+                            <span class="credits-members">廖于媃</span>
+                        </li>
+                        <li class="credits-row">
+                            <span class="credits-role">原畫</span>
+                            <span class="credits-members">廖于媃 陳成洋</span>
+                        </li>
+                        <li class="credits-row">
+                            <span class="credits-role">中割</span>
+                            <span class="credits-members">廖于媃</span>
+                        </li>
+                        <li class="credits-row">
+                            <span class="credits-role">上色</span>
+                            <span class="credits-members">陳成洋</span>
+                        </li>
+                        <li class="credits-row">
+                            <span class="credits-role">後製</span>
+                            <span class="credits-members">廖于媃</span>
+                        </li>
+                        <li class="credits-row">
+                            <span class="credits-role">剪輯</span>
+                            <span class="credits-members">廖于媃</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
     </div>
 
     <!-- ============================================== -->
@@ -686,6 +800,7 @@
 
     <script>
         const HEART_IMG_SRC = 'Img/heart.PNG';
+        let activeLowerPage = 'page1';
 
         function toggleCopyOne() {
             const overlay = document.getElementById('copyOneOverlay');
@@ -711,21 +826,27 @@
             }
         }
 
-        function switchLowerPage() {
-            const page1 = document.getElementById('page1');
-            const page2 = document.getElementById('page2');
-            const btn = document.getElementById('pageSwitchBtn');
+        function switchLowerPage(targetPage) {
+            activeLowerPage = (activeLowerPage === targetPage) ? 'page1' : targetPage;
 
-            const isPage2Hidden = page2.classList.contains('is-hidden');
-            if (isPage2Hidden) {
-                page1.classList.add('is-hidden');
-                page2.classList.remove('is-hidden');
-                btn.textContent = '返回主頁內容';
-            } else {
-                page2.classList.add('is-hidden');
-                page1.classList.remove('is-hidden');
-                btn.textContent = '切換至設定集';
-            }
+            const pages = {
+                page1: document.getElementById('page1'),
+                page2: document.getElementById('page2'),
+                page3: document.getElementById('page3')
+            };
+
+            Object.entries(pages).forEach(([id, el]) => {
+                el.classList.toggle('is-hidden', id !== activeLowerPage);
+            });
+
+            const galleryBtn = document.getElementById('pageSwitchGalleryBtn');
+            const creditsBtn = document.getElementById('pageSwitchCreditsBtn');
+
+            galleryBtn.classList.toggle('is-active', activeLowerPage === 'page2');
+            creditsBtn.classList.toggle('is-active', activeLowerPage === 'page3');
+
+            galleryBtn.textContent = activeLowerPage === 'page2' ? '返回主頁內容' : '切換至設定集';
+            creditsBtn.textContent = activeLowerPage === 'page3' ? '返回主頁內容' : '切換成分工表';
 
             window.scrollTo({ top: 0, behavior: 'instant' });
         }
