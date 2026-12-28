@@ -557,11 +557,18 @@
             .credits-grid {
                 grid-template-columns: minmax(0, 1fr);
                 grid-template-rows: auto;
-                row-gap: 24px;
+                row-gap: 0;
             }
+
+            /* 調整手機版排列順序：讓每個人的「簡介」跟「分工」接在一起 */
+            .credits-grid > :nth-child(1) { order: 1; } /* 廖于媃簡介 */
+            .credits-grid > :nth-child(3) { order: 2; margin-bottom: 24px; } /* 廖于媃分工 */
+            .credits-grid > :nth-child(2) { order: 3; } /* 陳成洋簡介 */
+            .credits-grid > :nth-child(4) { order: 4; } /* 陳成洋分工 */
 
             .credits-card-top {
                 border-radius: 20px 20px 0 0;
+                box-shadow: none;
             }
 
             .credits-card-bottom {
