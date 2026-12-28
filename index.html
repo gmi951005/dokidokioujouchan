@@ -630,10 +630,10 @@
     <!-- ============================================== -->
     <div class="switch-bar">
         <button id="pageSwitchGalleryBtn" type="button" class="page-switch-btn" onclick="switchLowerPage('page2')">
-            切換至設定集
+            設定集　
         </button>
         <button id="pageSwitchCreditsBtn" type="button" class="page-switch-btn" onclick="switchLowerPage('page3')">
-            切換成分工表
+            團隊介紹
         </button>
     </div>
 
@@ -777,7 +777,7 @@
         <!-- 頁面三：分工表 (左右兩欄 + 個別大頭貼 + 文案) -->
         <div id="page3" class="page-panel is-hidden">
             <div class="credits-page">
-                <h2 class="gallery-heading">製作分工表</h2>
+                <h2 class="gallery-heading">團隊介紹</h2>
 
                 <div class="credits-grid">
                     <!-- 左欄：廖于媃 -->
@@ -868,8 +868,8 @@
             galleryBtn.classList.toggle('is-active', activeLowerPage === 'page2');
             creditsBtn.classList.toggle('is-active', activeLowerPage === 'page3');
 
-            galleryBtn.textContent = activeLowerPage === 'page2' ? '返回主頁內容' : '切換至設定集';
-            creditsBtn.textContent = activeLowerPage === 'page3' ? '返回主頁內容' : '切換成分工表';
+            galleryBtn.textContent = activeLowerPage === 'page2' ? '返回主頁內容' : '設定集　';
+            creditsBtn.textContent = activeLowerPage === 'page3' ? '返回主頁內容' : '團隊介紹';
 
             window.scrollTo({ top: 0, behavior: 'instant' });
         }
