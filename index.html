@@ -240,13 +240,23 @@
             color: rgb(140, 60, 75);
             border: 2px solid rgb(140, 60, 75);
             border-radius: 999px;
-            padding: 8px 18px;
+            min-width: 112px;
+            height: 38px;
+            padding: 0 18px;
             font-size: 14px;
             font-weight: 700;
             cursor: pointer;
             touch-action: manipulation;
             white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
             transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+        }
+
+        .page-switch-btn.is-wide {
+            min-width: 132px;
         }
 
         .page-switch-btn:hover,
@@ -429,21 +439,36 @@
         .credits-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: clamp(18px, 2.5vw, 28px);
+            grid-template-rows: auto 1fr;
+            column-gap: clamp(18px, 2.5vw, 28px);
+            row-gap: 0;
             width: 100%;
-            align-items: start;
+            align-items: stretch;
         }
 
-        .credits-card {
+        .credits-card-top {
             width: 100%;
+            height: 100%;
             background-color: rgba(255, 255, 255, 0.75);
-            border-radius: 20px;
-            padding: clamp(22px, 3vw, 32px);
+            border-radius: 20px 20px 0 0;
+            padding: clamp(22px, 3vw, 32px) clamp(22px, 3vw, 32px) 16px;
             box-shadow: 0 4px 15px rgba(140, 60, 75, 0.12);
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 16px;
+        }
+
+        .credits-card-bottom {
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.75);
+            border-radius: 0 0 20px 20px;
+            padding: 0 clamp(22px, 3vw, 32px) clamp(22px, 3vw, 32px);
+            box-shadow: 0 4px 15px rgba(140, 60, 75, 0.12);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
 
         .credits-avatar {
@@ -465,7 +490,7 @@
         }
 
         .credits-bio {
-            margin: 0;
+            margin: auto 0;
             width: 100%;
             padding: 14px 18px;
             border-radius: 14px;
@@ -494,6 +519,23 @@
             font-weight: 700;
             text-align: center;
             letter-spacing: 0.04em;
+        }
+
+        .credits-cheer-box {
+            flex: 1 1 auto;
+            width: 100%;
+            min-height: 48px;
+            padding: 14px 20px;
+            border-radius: 16px;
+            background-color: rgba(255, 255, 255, 0.65);
+            font-size: clamp(16px, 1.3vw, 18px);
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 0.06em;
+            color: rgb(140, 60, 75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         /* 桌機微調：保留你原本的圖片二、圖片三位移 */
@@ -531,6 +573,21 @@
         @media (max-width: 768px) {
             .credits-grid {
                 grid-template-columns: minmax(0, 1fr);
+                grid-template-rows: auto;
+                row-gap: 24px;
+            }
+
+            .credits-card-top {
+                border-radius: 20px 20px 0 0;
+            }
+
+            .credits-card-bottom {
+                border-radius: 0 0 20px 20px;
+            }
+
+            .credits-cheer-box {
+                flex: 0 0 auto;
+                min-height: 96px;
             }
         }
 
@@ -630,7 +687,7 @@
     <!-- ============================================== -->
     <div class="switch-bar">
         <button id="pageSwitchGalleryBtn" type="button" class="page-switch-btn" onclick="switchLowerPage('page2')">
-            設定集　
+            設定集
         </button>
         <button id="pageSwitchCreditsBtn" type="button" class="page-switch-btn" onclick="switchLowerPage('page3')">
             團隊介紹
@@ -780,13 +837,24 @@
                 <h2 class="gallery-heading">團隊介紹</h2>
 
                 <div class="credits-grid">
-                    <!-- 左欄：廖于媃 -->
-                    <section class="credits-card" aria-label="廖于媃分工">
+                    <!-- 左欄頂部：廖于媃 -->
+                    <section class="credits-card-top" aria-label="廖于媃簡介">
                         <img src="Img/avatar-liao.png" alt="廖于媃大頭貼" class="credits-avatar">
                         <h3 class="credits-name">廖于媃</h3>
                         <p class="credits-bio">自學動畫是為了滿足自己身為同人女的私欲，
                         飯要自己煮
                         可愛的畫風與○癖不成正比</p>
+                    </section>
+
+                    <!-- 右欄頂部：陳成洋 -->
+                    <section class="credits-card-top" aria-label="陳成洋簡介">
+                        <img src="Img/avatar-chen.jpg" alt="陳成洋大頭貼" class="credits-avatar">
+                        <h3 class="credits-name">陳成洋</h3>
+                        <p class="credits-bio">組內的應援類型角色，負責讚嘆歡呼雀躍和一些後勤事項，讚嘆組長能力的同時會盡快完成分配到的任務</p>
+                    </section>
+
+                    <!-- 左欄底部：廖于媃分工 -->
+                    <section class="credits-card-bottom" aria-label="廖于媃分工">
                         <ul class="credits-list">
                             <li class="credits-role-item">劇本導演</li>
                             <li class="credits-role-item">分鏡</li>
@@ -798,17 +866,15 @@
                         </ul>
                     </section>
 
-                    <!-- 右欄：陳成洋 -->
-                    <section class="credits-card" aria-label="陳成洋分工">
-                        <img src="Img/avatar-chen.jpg" alt="陳成洋大頭貼" class="credits-avatar">
-                        <h3 class="credits-name">陳成洋</h3>
-                        <p class="credits-bio">組內的應援類型角色，負責讚嘆歡呼雀躍和一些後勤事項，讚嘆組長能力的同時會盡快完成分配到的任務</p>
+                    <!-- 右欄底部：陳成洋分工 + 填滿空白的歡呼方框 -->
+                    <section class="credits-card-bottom" aria-label="陳成洋分工">
                         <ul class="credits-list">
                             <li class="credits-role-item">角色設計</li>
                             <li class="credits-role-item">原畫</li>
                             <li class="credits-role-item">上色</li>
                             <li class="credits-role-item">網站製作</li>
                         </ul>
+                        <div class="credits-cheer-box">為組長歡呼</div>
                     </section>
                 </div>
             </div>
@@ -865,11 +931,17 @@
             const galleryBtn = document.getElementById('pageSwitchGalleryBtn');
             const creditsBtn = document.getElementById('pageSwitchCreditsBtn');
 
-            galleryBtn.classList.toggle('is-active', activeLowerPage === 'page2');
-            creditsBtn.classList.toggle('is-active', activeLowerPage === 'page3');
+            const isGalleryActive = activeLowerPage === 'page2';
+            const isCreditsActive = activeLowerPage === 'page3';
 
-            galleryBtn.textContent = activeLowerPage === 'page2' ? '返回主頁內容' : '設定集　';
-            creditsBtn.textContent = activeLowerPage === 'page3' ? '返回主頁內容' : '團隊介紹';
+            galleryBtn.classList.toggle('is-active', isGalleryActive);
+            creditsBtn.classList.toggle('is-active', isCreditsActive);
+
+            galleryBtn.classList.toggle('is-wide', isGalleryActive);
+            creditsBtn.classList.toggle('is-wide', isCreditsActive);
+
+            galleryBtn.textContent = isGalleryActive ? '返回主頁內容' : '設定集';
+            creditsBtn.textContent = isCreditsActive ? '返回主頁內容' : '團隊介紹';
 
             window.scrollTo({ top: 0, behavior: 'instant' });
         }
