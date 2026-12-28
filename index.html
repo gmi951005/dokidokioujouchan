@@ -416,7 +416,7 @@
             border-radius: 14px;
         }
 
-        /* --- 頁面三：分工表展示區 --- */
+        /* --- 頁面三：分工表展示區 (左右兩欄 + 頂部置中大頭貼) --- */
         .credits-page {
             display: flex;
             flex-direction: column;
@@ -426,44 +426,74 @@
             min-width: 0;
         }
 
+        .credits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(18px, 2.5vw, 28px);
+            width: 100%;
+            align-items: start;
+        }
+
         .credits-card {
             width: 100%;
-            max-width: 760px;
-            margin: 0 auto;
             background-color: rgba(255, 255, 255, 0.75);
             border-radius: 20px;
-            padding: clamp(20px, 3vw, 36px);
+            padding: clamp(22px, 3vw, 32px);
             box-shadow: 0 4px 15px rgba(140, 60, 75, 0.12);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .credits-avatar {
+            width: 128px;
+            height: 128px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgb(140, 60, 75);
+            background-color: rgba(255, 180, 200, 0.35);
+            box-shadow: 0 4px 12px rgba(140, 60, 75, 0.16);
+        }
+
+        .credits-name {
+            margin: 0;
+            font-size: clamp(20px, 1.7vw, 24px);
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-align: center;
+        }
+
+        .credits-bio {
+            margin: 0;
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 14px;
+            background-color: rgba(255, 255, 255, 0.65);
+            font-size: clamp(14px, 1.15vw, 15.5px);
+            line-height: 1.75;
+            text-align: center;
+            white-space: pre-line;
         }
 
         .credits-list {
             margin: 0;
             padding: 0;
             list-style: none;
+            width: 100%;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 10px;
         }
 
-        .credits-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-            padding: 12px 18px;
+        .credits-role-item {
+            padding: 11px 16px;
             border-radius: 14px;
             background-color: rgba(255, 255, 255, 0.65);
-            font-size: clamp(15px, 1.3vw, 18px);
-        }
-
-        .credits-role {
+            font-size: clamp(15px, 1.25vw, 17px);
             font-weight: 700;
+            text-align: center;
             letter-spacing: 0.04em;
-        }
-
-        .credits-members {
-            font-weight: 600;
-            text-align: right;
         }
 
         /* 桌機微調：保留你原本的圖片二、圖片三位移 */
@@ -495,6 +525,12 @@
             .arrow-img {
                 width: 110px;
                 margin: -45px 0 8px 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .credits-grid {
+                grid-template-columns: minmax(0, 1fr);
             }
         }
 
@@ -544,14 +580,9 @@
                 padding-top: 16px;
             }
 
-            .credits-row {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 4px;
-            }
-
-            .credits-members {
-                text-align: left;
+            .credits-avatar {
+                width: 108px;
+                height: 108px;
             }
         }
     </style>
@@ -743,50 +774,42 @@
             </div>
         </div>
 
-        <!-- 頁面三：分工表 -->
+        <!-- 頁面三：分工表 (左右兩欄 + 個別大頭貼 + 文案) -->
         <div id="page3" class="page-panel is-hidden">
             <div class="credits-page">
                 <h2 class="gallery-heading">製作分工表</h2>
 
-                <div class="credits-card">
-                    <ul class="credits-list">
-                        <li class="credits-row">
-                            <span class="credits-role">劇本導演</span>
-                            <span class="credits-members">廖于媃</span>
-                        </li>
-                        <li class="credits-row">
-                            <span class="credits-role">角色設計</span>
-                            <span class="credits-members">陳成洋</span>
-                        </li>
-                        <li class="credits-row">
-                            <span class="credits-role">分鏡</span>
-                            <span class="credits-members">廖于媃</span>
-                        </li>
-                        <li class="credits-row">
-                            <span class="credits-role">背景設計</span>
-                            <span class="credits-members">廖于媃</span>
-                        </li>
-                        <li class="credits-row">
-                            <span class="credits-role">原畫</span>
-                            <span class="credits-members">廖于媃 陳成洋</span>
-                        </li>
-                        <li class="credits-row">
-                            <span class="credits-role">中割</span>
-                            <span class="credits-members">廖于媃</span>
-                        </li>
-                        <li class="credits-row">
-                            <span class="credits-role">上色</span>
-                            <span class="credits-members">陳成洋</span>
-                        </li>
-                        <li class="credits-row">
-                            <span class="credits-role">後製</span>
-                            <span class="credits-members">廖于媃</span>
-                        </li>
-                        <li class="credits-row">
-                            <span class="credits-role">剪輯</span>
-                            <span class="credits-members">廖于媃</span>
-                        </li>
-                    </ul>
+                <div class="credits-grid">
+                    <!-- 左欄：廖于媃 -->
+                    <section class="credits-card" aria-label="廖于媃分工">
+                        <img src="Img/avatar-liao.png" alt="廖于媃大頭貼" class="credits-avatar">
+                        <h3 class="credits-name">廖于媃</h3>
+                        <p class="credits-bio">自學動畫是為了滿足自己身為同人女的私欲，
+                        飯要自己煮
+                        可愛的畫風與○癖不成正比</p>
+                        <ul class="credits-list">
+                            <li class="credits-role-item">劇本導演</li>
+                            <li class="credits-role-item">分鏡</li>
+                            <li class="credits-role-item">背景設計</li>
+                            <li class="credits-role-item">原畫</li>
+                            <li class="credits-role-item">中割</li>
+                            <li class="credits-role-item">後製</li>
+                            <li class="credits-role-item">剪輯</li>
+                        </ul>
+                    </section>
+
+                    <!-- 右欄：陳成洋 -->
+                    <section class="credits-card" aria-label="陳成洋分工">
+                        <img src="Img/avatar-chen.jpg" alt="陳成洋大頭貼" class="credits-avatar">
+                        <h3 class="credits-name">陳成洋</h3>
+                        <p class="credits-bio">組內的應援類型角色，負責讚嘆歡呼雀躍和一些後勤事項，讚嘆組長能力的同時會盡快完成分配到的任務</p>
+                        <ul class="credits-list">
+                            <li class="credits-role-item">角色設計</li>
+                            <li class="credits-role-item">原畫</li>
+                            <li class="credits-role-item">上色</li>
+                            <li class="credits-role-item">網站製作</li>
+                        </ul>
+                    </section>
                 </div>
             </div>
         </div>
